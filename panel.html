@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="es-UY">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Panel — Lo del Bori</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#121110">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%23121110'/><text x='16' y='23' font-family='Helvetica,Arial' font-size='19' font-weight='700' fill='%23EFEAE3' text-anchor='middle'>B</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body class="panel-body">
+
+<!-- ===================== INGRESO ===================== -->
+<section class="ingreso" id="ingreso">
+  <form class="ingreso__caja" id="formIngreso" novalidate>
+    <p class="micro">Lo del</p>
+    <p class="ingreso__marca">BORI</p>
+    <h1 class="ingreso__titulo">Panel de turnos</h1>
+
+    <p class="campo">
+      <label class="micro" for="iEmail">Email</label>
+      <input id="iEmail" type="email" autocomplete="username" required>
+    </p>
+    <p class="campo">
+      <label class="micro" for="iPass">Contraseña</label>
+      <input id="iPass" type="password" autocomplete="current-password" required>
+    </p>
+    <p class="rsv__form-error" id="ingresoError" role="alert"></p>
+
+    <button class="box-btn box-btn--solid box-btn--block" type="submit" id="btnIngresar">Entrar</button>
+    <p class="ingreso__pie micro">El usuario se crea desde el panel de Supabase, en Authentication → Users.</p>
+  </form>
+</section>
+
+<!-- ===================== PANEL ===================== -->
+<div class="panel" id="panel" hidden>
+
+  <header class="panel__barra">
+    <div>
+      <p class="micro">Lo del Bori</p>
+      <p class="panel__titulo">Panel de turnos</p>
+    </div>
+    <nav class="panel__tabs" aria-label="Secciones del panel">
+      <button class="panel__tab" type="button" data-tab="agenda" aria-current="true">Agenda</button>
+      <button class="panel__tab" type="button" data-tab="bloqueos">Bloqueos</button>
+      <button class="panel__tab" type="button" data-tab="servicios">Precios</button>
+      <button class="panel__tab" type="button" data-tab="horarios">Horarios</button>
+    </nav>
+    <button class="panel__salir arrow-link" type="button" id="btnSalir">Salir</button>
+  </header>
+
+  <main class="panel__cuerpo">
+
+    <!-- ---------- AGENDA ---------- -->
+    <section class="panel__seccion" id="tabAgenda">
+      <div class="panel__cabecera">
+        <div>
+          <p class="micro">01 / Agenda</p>
+          <h2 class="panel__h2" id="agendaTitulo">Próximos turnos</h2>
+        </div>
+        <div class="panel__acciones">
+          <button class="box-btn box-btn--on-bone" type="button" data-rango="hoy">Hoy</button>
+          <button class="box-btn box-btn--on-bone" type="button" data-rango="semana" aria-current="true">7 días</button>
+          <button class="box-btn box-btn--on-bone" type="button" data-rango="mes">30 días</button>
+        </div>
+      </div>
+      <div class="panel__resumen" id="agendaResumen"></div>
+      <div id="agendaLista"><p class="panel__cargando micro">Cargando…</p></div>
+    </section>
+
+    <!-- ---------- BLOQUEOS ---------- -->
+    <section class="panel__seccion" id="tabBloqueos" hidden>
+      <div class="panel__cabecera">
+        <div>
+          <p class="micro">02 / Bloqueos</p>
+          <h2 class="panel__h2">Cerrar horarios</h2>
+        </div>
+      </div>
+      <p class="panel__ayuda">Un bloqueo saca esos horarios de la web. Sirve para vacaciones, un feriado o un rato que necesites para vos.</p>
+
+      <form class="panel__form" id="formBloqueo" novalidate>
+        <p class="campo">
+          <label class="micro" for="bDesdeDia">Desde</label>
+          <span class="campo__doble">
+            <input id="bDesdeDia" type="date" required>
+            <input id="bDesdeHora" type="time" value="09:00" required>
+          </span>
+        </p>
+        <p class="campo">
+          <label class="micro" for="bHastaDia">Hasta</label>
+          <span class="campo__doble">
+            <input id="bHastaDia" type="date" required>
+            <input id="bHastaHora" type="time" value="20:00" required>
+          </span>
+        </p>
+        <p class="campo">
+          <label class="micro" for="bMotivo">Motivo <span class="campo__opt">(sólo lo ves vos)</span></label>
+          <input id="bMotivo" type="text" maxlength="120" placeholder="Vacaciones, feriado, turno médico…">
+        </p>
+        <p class="rsv__form-error" id="bloqueoError" role="alert"></p>
+        <button class="box-btn box-btn--solid" type="submit">Bloquear</button>
+      </form>
+
+      <h3 class="panel__h3">Bloqueos activos</h3>
+      <div id="bloqueosLista"><p class="panel__cargando micro">Cargando…</p></div>
+    </section>
+
+    <!-- ---------- SERVICIOS ---------- -->
+    <section class="panel__seccion" id="tabServicios" hidden>
+      <div class="panel__cabecera">
+        <div>
+          <p class="micro">03 / Precios</p>
+          <h2 class="panel__h2">Carta de servicios</h2>
+        </div>
+      </div>
+      <p class="panel__ayuda">Lo que cambies acá se ve en la web al instante, y es lo que se cobra al reservar. La duración define cuántos huecos ocupa cada turno.</p>
+      <div id="serviciosLista"><p class="panel__cargando micro">Cargando…</p></div>
+    </section>
+
+    <!-- ---------- HORARIOS ---------- -->
+    <section class="panel__seccion" id="tabHorarios" hidden>
+      <div class="panel__cabecera">
+        <div>
+          <p class="micro">04 / Horarios</p>
+          <h2 class="panel__h2">Horario de apertura</h2>
+        </div>
+      </div>
+      <p class="panel__ayuda">Dejá las dos horas vacías para marcar el día como cerrado. La web calcula los turnos libres a partir de esto.</p>
+      <div id="horariosPanel"><p class="panel__cargando micro">Cargando…</p></div>
+    </section>
+
+  </main>
+</div>
+
+<p class="sr-only" aria-live="polite" id="panelAvisos"></p>
+
+<script src="js/api.js"></script>
+<script src="js/panel.js"></script>
+</body>
+</html>

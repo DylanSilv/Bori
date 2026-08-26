@@ -1,0 +1,17 @@
+# macOS
+.DS_Store
+._*
+
+# Editores
+.vscode/
+.idea/
+*.swp
+
+# Dependencias (el sitio no usa ninguna, pero por si acaso)
+node_modules/
+
+# Nada de secretos en el repo. La clave publishable de Supabase SÍ va
+# (está hecha para el navegador); la service_role no, nunca.
+.env
+.env.*
+*.pem

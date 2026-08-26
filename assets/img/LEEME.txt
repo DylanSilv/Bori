@@ -1,0 +1,20 @@
+FOTOS DEL SITIO
+
+Las que están ahora NO son de Lo del Bori: son fotos de barbería descargadas de
+Unsplash (licencia de uso comercial, sin atribución obligatoria). Sirven para
+poder mostrar el sitio hoy, pero la idea es reemplazarlas por las de Bori.
+
+Para cambiarlas, pisá el archivo con el mismo nombre. No hay que tocar el código.
+
+  hero.jpg                      fondo de la portada — apaisado 16:9, oscuro
+  trabajo-1.jpg … trabajo-6.jpg galería "Trabajos" — vertical 3:4
+  og-cover.jpg                  al compartir el link — 1200x630
+
+Mantené cada archivo por debajo de 250 KB.
+
+IMPORTANTE: si cambiás las fotos, actualizá el texto 'alt' de cada una en
+js/main.js → CONFIG.galeria. Ese texto describe la imagen a quien no puede
+verla, y hoy describe las fotos de relleno.
+
+La galería se muestra en blanco y negro y recupera el color al pasar el mouse:
+es parte del diseño, no hace falta que subas las fotos ya convertidas.

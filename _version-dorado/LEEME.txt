@@ -1,0 +1,2 @@
+Copia de seguridad de la primera versión (negro + dorado, tipografía Cormorant).
+Para volver a ella: copiar estos 3 archivos sobre index.html, css/styles.css y js/main.js.
